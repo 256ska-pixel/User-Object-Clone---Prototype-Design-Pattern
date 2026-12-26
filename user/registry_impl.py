@@ -9,10 +9,12 @@ class UserPrototypeRegistryImpl(UserPrototypeRegistry):
         self.prototypes: Dict[UserType, User] = {}
 
     def add_prototype(self, user: User) -> None:
-        raise NotImplementedError("Not implemented yet.")
+        self.prototypes[user.type_] = user
 
     def get_prototype(self, type_: UserType) -> Optional[User]:
-        raise NotImplementedError("Not implemented yet.")
+        return self.prototypes.get(type_,None)
 
     def clone(self, type_: UserType) -> Optional[User]:
-        raise NotImplementedError("Not implemented yet.")
+        if type_ in self.prototypes:
+            return self.prototypes[type_].clone_object()
+        return None

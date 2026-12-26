@@ -5,6 +5,8 @@ from enum import Enum
 
 from .cloneable import Cloneable
 
+import copy
+
 
 class UserType(Enum):
     BASIC = "basic"
@@ -22,4 +24,4 @@ class User(Cloneable):
     type_: UserType
 
     def clone_object(self) -> User:
-        raise NotImplementedError("clone_object method must be implemented")
+        return copy.deepcopy(self)
